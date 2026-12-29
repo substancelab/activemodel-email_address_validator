@@ -44,6 +44,6 @@ class EmailAddressValidator < ActiveModel::EachValidator
   end
 
   def invalidate(record, attribute)
-    record.errors.add(attribute, :invalid)
+    record.errors.add(attribute, :invalid, **options.slice(:message))
   end
 end

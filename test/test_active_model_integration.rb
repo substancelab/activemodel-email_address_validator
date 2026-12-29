@@ -19,6 +19,23 @@ class EmailAddressValidatorTest < Minitest::Test
 
   def test_rejects_invalid_email_address
     reject("bobexample.com", @subject)
+    assert_equal [I18n.t("errors.messages.invalid")], @subject.errors[:email]
+  end
+
+  def test_uses_custom_error_message
+    subject = build_model_with_validations(
+      email: {email_address: {message: "denied!"}}
+    )
+    reject("nope", subject)
+    assert_equal ["denied!"], subject.errors[:email]
+  end
+
+  def test_interpolates_custom_error_message_for_custom_rule
+    subject = build_model_with_validations(
+      email: {email_address: {with: /@example\.org\z/, message: "%{value} is not allowed"}}
+    )
+    reject("bob@example.com", subject)
+    assert_equal ["bob@example.com is not allowed"], subject.errors[:email]
   end
 
   def test_adds_errors_to_validated_attribute

@@ -22,6 +22,15 @@ Quite frankly, I don't care about the RFC at this point, neither does the user. 
 
     validates :email, :email_address => true
 
+### Custom error messages
+
+Use `:message` to override the default `:invalid` translation. ActiveModel
+handles interpolation, so you can include the rejected value in the message:
+
+    validates :email, :email_address => {:message => "%{value} is not a valid email address"}
+
+This also works with custom rules supplied via `:with`.
+
 ### Bring your own logic
 
 If the default behavior isn't enough for you, you can include a custom rule for email addresses. For example to match the email addresses against a regular expression:

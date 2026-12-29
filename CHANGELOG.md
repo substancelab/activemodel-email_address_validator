@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 
--
+- Support for custom validation messages via the `:message` option.
 
 ### Removed
 
